@@ -48,7 +48,7 @@ numpydoc_citation_re : str
   A regular expression matching citations which
   should be mangled to avoid conflicts due to
   duplication across the documentation.  Defaults
-  to ``[\w-]+``.
+  to ``[a-z0-9_.-]+``.
 numpydoc_attributes_as_param_list : bool
   Whether to format the Attributes section of a class page in the same way
   as the Parameter section. If it's False, the Attributes section will be
@@ -85,7 +85,7 @@ numpydoc_xref_aliases : dict
   being ``True``.
 numpydoc_xref_ignore : set or ``"all"``
   How to handle terms not in ``numpydoc_xref_aliases`` when
-  ``numpydoc_xref_aliases=True``. The value can either be a ``set``
+  ``numpydoc_xref_param_type=True``. The value can either be a ``set``
   containing terms to ignore, or ``"all"``. In the former case, the set
   contains words not to cross-reference. Most likely, these are common words
   used in parameter type descriptions that may be confused for
@@ -155,10 +155,10 @@ numpydoc_validation_overrides : dict
     A dictionary mapping :ref:`validation checks <validation_checks>` to a
     container of strings using :py:mod:`re` syntax specifying patterns to
     ignore for docstring validation.
-    For example, the following skips the ``SS02`` check for docstrings
+    For example, the following skips the ``SS05`` check for docstrings
     starting with the word ``Process``::
 
-        numpydoc_validation_overrides = {"SS02": [r'^Process ']}
+        numpydoc_validation_overrides = {"SS05": [r'^Process ']}
 
     The default is an empty dictionary meaning no overrides.
     Only has an effect when docstring validation is activated, i.e.
