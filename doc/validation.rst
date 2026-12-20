@@ -111,7 +111,7 @@ can be called. For example, to do it for ``numpy.ndarray``, use:
 
 .. code-block:: bash
 
-    $ numpydoc validate numpy.ndarray
+    $ numpydoc render numpy.ndarray
 
 This will validate that the docstring can be built.
 
@@ -167,7 +167,7 @@ Overrides based on docstring contents are also supported, but the structure
 is slightly different than the :ref:`pre-commit hook setup <pre_commit_hook>`::
 
     numpydoc_validation_overrides = {
-        "SS02": [  # override SS05 to allow docstrings starting with these words
+        "SS05": [  # override SS05 to allow docstrings starting with these words
             '^Process ',
             '^Assess ',
             '^Access ',
@@ -203,7 +203,7 @@ This is supported by the :ref:`CLI <validation_via_cli>`,
 Built-in Validation Checks
 --------------------------
 
-The ``numpydoc.validation`` module provides a mapping with all of the checks
+The ``numpydoc.validate`` module provides a mapping with all of the checks
 that are run as part of the validation procedure.
 The mapping is of the form: ``error_code : <explanation>`` where ``error_code``
 provides a shorthand for the check being run, and ``<explanation>`` provides
